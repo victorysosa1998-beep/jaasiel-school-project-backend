@@ -1,5 +1,5 @@
 """
-OCR endpoint — uses Claude claude-sonnet-4-5 Vision to extract scores from uploaded images/PDFs.
+OCR endpoint — uses Claude claude-sonnet-4-6 Vision to extract scores from uploaded images/PDFs.
 Replaces OpenAI GPT-4o. Falls back to spreadsheet parsing for Excel/CSV files.
 """
 import os, uuid, base64, json
@@ -279,7 +279,7 @@ def _compress_image(image_bytes: bytes, content_type: str) -> tuple[bytes, str]:
 
 # ── Claude Vision extraction ─────────────────────────────────────────────────
 async def _extract_with_claude(image_bytes: bytes, content_type: str) -> list:
-    """Use Claude claude-sonnet-4-5 Vision to extract scores from a result sheet image."""
+    """Use Claude claude-sonnet-4-6 Vision to extract scores from a result sheet image."""
     api_key = getattr(settings, "ANTHROPIC_API_KEY", None) or os.environ.get("ANTHROPIC_API_KEY", "")
     if not api_key or api_key.startswith("sk-ant-your"):
         print("ANTHROPIC_API_KEY not configured — skipping Claude extraction")
@@ -293,7 +293,7 @@ async def _extract_with_claude(image_bytes: bytes, content_type: str) -> list:
     try:
         import httpx
         payload = {
-            "model": "claude-sonnet-4-5",
+            "model": "claude-sonnet-4-6",
             "max_tokens": 2048,
             "messages": [{
                 "role": "user",
